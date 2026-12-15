@@ -24,6 +24,7 @@ result goes into Roblox Studio.
 - [Worked example: THE COLLECTOR](#worked-example-the-collector)
 - [FAQ](#faq)
 - [Credits](#credits)
+- [License](#license)
 
 ## Pipeline at a glance
 
@@ -185,6 +186,13 @@ Known-good numbers:
 - **[Blender](https://www.blender.org)** and its built-in QuadriFlow remesher.
 - **[Google Colab](https://colab.research.google.com)** and [colab-mcp](https://github.com/googlecolab/colab-mcp).
 
+## License
+
+- **Toolkit code and docs: [MIT](LICENSE).** This covers the scripts, including those in `examples/the-collector/tools/`, and the written documentation. You can use, change and share them, commercially too, as long as you keep the copyright and license notice.
+- **The Collector and *CURSED DESCENT*: not included in the MIT license.** The images in `docs/img/` and the files directly inside `examples/the-collector/` (concept sheet, model, animation clips and `parts.json`) are © 2026 jigballeta, all rights reserved. They are here for reference only; please don't reuse them in your own projects.
+- **Third-party files:** these keep their own licenses, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- **Hunyuan3D-2:** not bundled here. Tencent's own license applies when you run it.
+
 ## Author
 
-Made by **jigballeta**. © 2026 jigballeta. All rights reserved except where noted in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Made by **jigballeta**.

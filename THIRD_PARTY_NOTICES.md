@@ -3,7 +3,7 @@
 The files listed below come from **claude-roblox-blender-skill-uiverse** by **UIverse**
 (https://github.com/VynoxGames/claude-roblox-blender-skill-uiverse). They are used under the MIT License, whose
 copyright and permission notice is reproduced below as that license requires. Everything else in this repository
-is the author's own work, all rights reserved (see the README).
+is the author's own work, licensed as described in the [README](README.md#license).
 
 Files from UIverse:
 
