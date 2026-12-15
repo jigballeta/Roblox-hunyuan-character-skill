@@ -5,7 +5,7 @@ description: Turn a concept image or turnaround sheet into a rigged, textured, g
 
 # Roblox Hunyuan character pipeline
 
-This skill adapts the blender-creature pipeline (github.com/VynoxGames/claude-roblox-blender-skill-uiverse) to this repo. The repo's README describes scripts that the repo does not ship, so this skill supplies its own, all tested on THE COLLECTOR. It differs from the original in four ways:
+This agent-neutral pipeline turns concept art into a Roblox R15 character. Read this file directly or load it as an Agent Skill. Run the bundled scripts using shell access; never assume a particular client, slash command, or MCP configuration. It has four main components:
 
 - **The GPU is Google Colab.** Hunyuan3D-2 shape and paint run in a Colab notebook, either through the `colab-mcp` bridge or pasted into cells. Nothing heavy runs locally.
 - **Textures are made here too.** Hunyuan3D-Paint paints the cleaned mesh. As a fallback, parts named with AssetLoader material keywords get their look in-game.
@@ -147,8 +147,8 @@ If the Colab GPU is not available, say so and offer option 2. Do not invent text
 
 ## Colab notes
 
-- **Starting the bridge.** The bridge is the official `googlecolab/colab-mcp` server, set up in `~/.claude.json` as `colab-mcp`. To use it:
-  - Its tools load in a NEW Claude session.
+- **Starting the bridge.** The bridge is the official `googlecolab/colab-mcp` server, configured in your agent client's MCP settings as `colab-mcp`. To use it:
+  - Start a new agent session if your client requires it to load MCP tools. If MCP is unavailable, have the user run the cells in Colab and provide the exported files.
   - The user opens a Colab notebook with a GPU runtime and signs in to Google themselves.
   - Each run of code has a 600 s limit. Split work so no cell runs over it: model download, setup, and generation each in their own cell.
 - **The Hunyuan3D API is from memory of the 2025 README.** On the first run, if an import fails, check https://github.com/Tencent-Hunyuan/Hunyuan3D-2 and fix the script.

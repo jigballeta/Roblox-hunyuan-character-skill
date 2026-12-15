@@ -1,12 +1,11 @@
-# Claude Roblox Hunyuan Character Skill
+# Roblox Hunyuan Character Skill
 
-A Claude skill that turns a concept sheet into a **rigged, textured, game-ready Roblox R15 character made of parts**.
-Hunyuan3D-2 runs on a free **Google Colab GPU**. Claude does everything else in Blender, headless: cleanup, checks,
+An agent-neutral toolkit that turns a concept sheet into a **rigged, textured, game-ready Roblox R15 character made of parts**.
+Hunyuan3D-2 runs on a **Google Colab GPU**. The AI agent runs the rest of the pipeline in headless Blender: cleanup, checks,
 measuring, the part split, the skeleton fit and audit, skinning, animation clips, textures and the FBX export. The
 result goes into Roblox Studio.
 
-![Concept sheet to Roblox model](docs/img/banner.jpg)
-<sub>Banner artwork by UIverse, from the original skill this one builds on.</sub>
+![THE COLLECTOR: concept sheet with character views and part callouts](examples/the-collector/collector_concept_sheet.webp)
 
 | Skill | What it makes |
 |---|---|
@@ -16,7 +15,7 @@ result goes into Roblox Studio.
 
 ## Contents
 
-- [What's different from the original](#whats-different-from-the-original)
+- [Pipeline at a glance](#pipeline-at-a-glance)
 - [What you need](#what-you-need)
 - [Install](#install)
 - [Quick start](#quick-start)
@@ -27,60 +26,44 @@ result goes into Roblox Studio.
 - [FAQ](#faq)
 - [Credits](#credits)
 
-## What's different from the original
+## Pipeline at a glance
 
-This skill builds on UIverse's [`blender-creature`](https://github.com/VynoxGames/claude-roblox-blender-skill-uiverse) skill and keeps its nine steps. It changes five things:
-
-| | Original | This skill |
-|---|---|---|
-| **GPU** | Local NVIDIA card, 8 GB+ (Hunyuan3D WinPortable) | **Google Colab GPU**, through the `colab-mcp` bridge or pasted cells. No local GPU needed. |
-| **Blender** | Live Blender via the Blender MCP connector | **Headless Blender 5.x** scripts. Nothing to keep open. |
-| **Textures** | Colour the parts by hand in Studio | **Hunyuan3D-Paint on Colab** paints the cleaned mesh, and the part labels follow it. Parts can also be named for Roblox materials. |
-| **Parts** | Static parts for props and blocky models | **Skinned parts on one R15 rig**, with hand-traced routes and a "raised detail" test for thin wrapped details like chains. |
-| **Rig** | (none) | **R15 skeleton fit with a mandatory audit** (front and side), skinning rules, re-baked animation clips, and an Open Cloud upload. |
+- **Shape and paint:** Hunyuan3D-2 and Hunyuan3D-Paint run on a Colab GPU, through an optional MCP bridge or manually run notebook cells.
+- **Model and rig:** Headless Blender scripts clean and inspect the mesh, project part labels, fit and audit the R15 skeleton, skin the parts, and export one FBX.
+- **Animation and import:** Re-bake the clips on the fitted rig, then import into Roblox Studio. Open Cloud upload is optional.
 
 ## What you need
 
-- **Claude Code** (desktop app or CLI).
+- **An AI agent that can read repository files and run shell commands.** Native Agent Skills and MCP support are optional.
 - **Blender 5.x.** The scripts run it headless (`blender -b --factory-startup --python …`). Everything here was made on Blender 5.3.
-- **A Google account for Colab** with a GPU runtime (T4 or better). Optional: the official [`colab-mcp`](https://github.com/googlecolab/colab-mcp) server, so Claude can run the notebook cells itself.
-- **Roblox Studio.** Optional: the Roblox Studio MCP (`StudioMCP.exe`) so Claude can colour the imported parts.
+- **A Google account for Colab** with a GPU runtime (T4 or better). Optional: the official [`colab-mcp`](https://github.com/googlecolab/colab-mcp) server, so the agent can run the notebook cells itself.
+- **Roblox Studio.** Optional: the Roblox Studio MCP (`StudioMCP.exe`) so the agent can colour the imported parts.
 - **No Pillow, no local GPU.** The grids and renders are all drawn inside Blender.
 
 ## Install
 
-```powershell
-git clone https://github.com/jigballeta/claude-roblox-hunyuan-character-skill.git
-New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse -Force claude-roblox-hunyuan-character-skill\skills\* "$HOME\.claude\skills\"
-```
+1. Clone or download this repository from GitHub and open it in your agent's workspace.
+2. **Any agent:** Ask it to read [AGENTS.md](AGENTS.md) and the [pipeline guide](skills/roblox-hunyuan-character/SKILL.md), then follow the guide using the bundled scripts. No skill installation or slash command is required.
+3. **Agent Skills clients (optional):** Add the complete `skills/roblox-hunyuan-character/` directory via your client's skill-installation method. Keep the scripts, references, and assets with `SKILL.md`.
 
-Optional MCP servers go in `~/.claude.json` under `mcpServers`. Restart Claude Code afterwards.
-
-```json
-"colab-mcp":     {"type": "stdio", "command": "<path to uvx.exe>", "args": ["git+https://github.com/googlecolab/colab-mcp"]},
-"Roblox_Studio": {"type": "stdio", "command": "cmd.exe", "args": ["/c", "cd /d %LOCALAPPDATA%\\Roblox && .\\mcp.bat"]}
-```
+For automated Colab runs, configure [colab-mcp](https://github.com/googlecolab/colab-mcp) using your client's MCP settings. If your client has no MCP support, run the Colab cells manually and give the agent the exported mesh files. Roblox Studio MCP is optional too; you can import the FBX directly.
 
 ## Quick start
 
 1. Make a concept sheet: front, side, back and 3/4 views, ideally with a parts breakdown.
 2. Open a Colab notebook with a GPU runtime and sign in to Google.
-3. In Claude Code, drop in the sheet and say:
+3. Give your agent the concept sheet and say:
 
    ```
-   /roblox-hunyuan-character Make this into an R15 Roblox character in parts. Use the Colab GPU for
-   Hunyuan. Audit the skeleton before skinning and show me check renders before you export.
+   Follow skills/roblox-hunyuan-character/SKILL.md to turn this concept sheet into an R15 Roblox
+   character. Use Colab for Hunyuan. Audit the skeleton and show check renders before exporting.
    ```
 
-4. Claude generates the shape on Colab, then cleans, measures and splits it, fits and audits the skeleton, skins it and
+4. The agent generates the shape on Colab, then cleans, measures and splits it, fits and audits the skeleton, skins it and
    exports `<name>_parts.fbx`.
 5. In Roblox Studio, use **File → Import 3D**. The parts are already named for their materials.
 
 ## How it works
-
-![Pipeline](docs/img/pipeline.jpg)
-<sub>Pipeline diagram by UIverse.</sub>
 
 ```
 concept sheet --> Hunyuan3D-2 shape (Colab GPU) --> raw mesh
@@ -90,14 +73,14 @@ Blender (headless): cleanup -> render check -> measure grid -> parts -> topology
                     -> textures (Hunyuan3D-Paint on Colab) -> parts FBX --> Open Cloud --> Roblox Studio
 ```
 
-**Who makes what:** Hunyuan3D makes the base shape and the painted texture. Claude does the rest: orientation, scale, parts, the rig and its checks, skinning, animation and export.
+**Who makes what:** Hunyuan3D makes the base shape and the painted texture. The agent coordinates the rest: orientation, scale, parts, the rig and its checks, skinning, animation and export.
 
 ## The steps in detail
 
-Steps 1–9 follow the original. The ★ steps are new.
+The steps cover the full path from concept sheet to Studio.
 
 1. **Pick one view** (`colab_hunyuan_shape.py --crop`). Front or 3/4 only. A whole sheet makes the AI fuse the views.
-2. **★ Shape on Colab** (`colab_hunyuan_shape.py`): Hunyuan3D-2mini with the background removed and floaters cleaned up.
+2. **Shape on Colab** (`colab_hunyuan_shape.py`): Hunyuan3D-2mini with the background removed and floaters cleaned up.
 3. **Clean up** (`blender_cleanup.py`): one object, front -Y, on the floor, scaled in studs, welded and decimated (about 18k tris). It prints the body widths at each height.
 4. **Check** (`render_check.py`): front, back, both sides, 3/4, head and feet.
 
@@ -117,14 +100,11 @@ Steps 1–9 follow the original. The ★ steps are new.
 
 7. **Clean topology** (`clean_topology.py`): planar or QuadriFlow quads, one part at a time.
 
-   ![Topology before and after](docs/img/topology.jpg)
-   <sub>Topology example by UIverse.</sub>
-
-8. **★ Skeleton fit and audit.** Set every R15 joint from the measurements. Audit front and side: is each bone inside the limb, and how far off centre? Then look at the X-ray fit renders. **This step is never skipped.** See [`fit-audit-skin.md`](skills/roblox-hunyuan-character/references/fit-audit-skin.md).
+8. **Skeleton fit and audit.** Set every R15 joint from the measurements. Audit front and side: is each bone inside the limb, and how far off centre? Then look at the X-ray fit renders. **This step is never skipped.** See [`fit-audit-skin.md`](skills/roblox-hunyuan-character/references/fit-audit-skin.md).
 
    ![Skeleton fit, side](docs/img/collector/05_skeleton_fit_side.png)
 
-9. **★ Skin:**
+9. **Skin:**
    - bone heat
    - hands own only the hand
    - rigid props
@@ -132,14 +112,14 @@ Steps 1–9 follow the original. The ★ steps are new.
    - at most 4 influences per vertex
    - normalize
    - no vertex left unweighted
-10. **★ Re-bake the animation clips** on the new rig, then look at stills from the extreme frames.
+10. **Re-bake the animation clips** on the new rig, then look at stills from the extreme frames.
 
     ![Claim clip on the new rig](docs/img/collector/08_claim_clip.png)
 
-11. **★ Textures:** paint the cleaned mesh with Hunyuan3D-Paint on Colab (`colab_hunyuan_paint.py`), then copy the part labels onto the painted copy. Without a GPU, the material-keyword names alone still give each part a look.
+11. **Textures:** paint the cleaned mesh with Hunyuan3D-Paint on Colab (`colab_hunyuan_paint.py`), then copy the part labels onto the painted copy. Without a GPU, the material-keyword names alone still give each part a look.
 12. **Export** (`export_parts_fbx.py`): one FBX, one skinned mesh per part, one skeleton, same origin, 1 unit = 1 stud. It fails if a part is over 20k triangles or has unweighted vertices.
-13. **★ Upload** with Open Cloud, then wire the asset into your game.
-14. **Roblox Studio:** import and colour the parts. Optional: studs with `roblox_studs.luau` (by UIverse).
+13. **Upload** with Open Cloud, then wire the asset into your game.
+14. **Roblox Studio:** import and colour the parts. Optional: studs with `roblox_studs.luau`.
 
 ## Rules for a clean model
 
@@ -185,16 +165,11 @@ Known-good numbers:
 
 - Export: every face matched within 0.25 studs, and all parts are on one 16-bone rig.
 
-The original skill's bear example is kept in [`examples/voxel-bear`](examples/voxel-bear) for comparison.
-
-![Before and after](docs/img/before_after.jpg)
-<sub>Bear before/after by UIverse.</sub>
-
 ## FAQ
 
 **Do I need an NVIDIA GPU?** No. Hunyuan runs on Colab, and Blender works on any PC.
 
-**Is the shape made by AI?** Yes. Hunyuan3D-2 makes the base shape and the painted texture. The rig, parts and checks are done by Claude in Blender.
+**Is the shape made by AI?** Yes. Hunyuan3D-2 makes the base shape and the painted texture. The rig, parts and checks are handled by the agent using Blender scripts.
 
 **Why is a part's edge jagged?** Hunyuan's mesh is one fused shell, so a part border can only follow its triangles. Paint the texture (step 11) or generate that part separately.
 
@@ -202,12 +177,11 @@ The original skill's bear example is kept in [`examples/voxel-bear`](examples/vo
 
 ## Credits
 
-- **Original skill, pipeline structure, banner, diagrams, the bear example and the studs scripts:** [UIverse](https://github.com/VynoxGames/claude-roblox-blender-skill-uiverse) ([YouTube](https://youtube.com/shorts/sj1EwVDSpn8) · [Discord](https://discord.com/invite/FtJFz6UGQX)). Used under MIT; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- **Third-party components and attribution:** see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - **Image-to-3D and texture painting:** [Hunyuan3D-2](https://github.com/Tencent/Hunyuan3D-2) by Tencent (Tencent Hunyuan Community License; check it before commercial use).
 - **[Blender](https://www.blender.org)** and its built-in QuadriFlow remesher.
 - **[Google Colab](https://colab.research.google.com)** and [colab-mcp](https://github.com/googlecolab/colab-mcp).
 
 ## Author
 
-Made by **jigballeta** with Claude. © 2026 jigballeta. All rights reserved, except the UIverse files listed in
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), which remain under their MIT license.
+Made by **jigballeta**. © 2026 jigballeta. All rights reserved except where noted in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

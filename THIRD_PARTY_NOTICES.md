@@ -7,8 +7,6 @@ is the author's own work, all rights reserved (see the README).
 
 Files from UIverse:
 
-- `docs/img/banner.jpg`, `before_after.jpg`, `measure.jpg`, `parts.jpg`, `pipeline.jpg`, `topology.jpg`, `social_preview.png`
-- `examples/voxel-bear/` (reference sheet, input crop, `VoxelBear_Parts.fbx`)
 - `skills/roblox-hunyuan-character/assets/studs_overlay.png`
 - `skills/roblox-hunyuan-character/scripts/roblox_studs.luau`
 
