@@ -1,7 +1,7 @@
 """Step 5 - measure: orthographic views with a labelled stud grid, so joint and part positions can be read off
 the render (the blender-creature skill's ortho_views + grid_overlay, done in one Blender pass, no Pillow).
 
-  D:\\Blender\\blender.exe -b --factory-startup --python measure_grid.py -- --in <model.blend|.glb> --out <dir>
+  blender -b --factory-startup --python measure_grid.py -- --in <model.blend|.glb> --out <dir>
       [--name <prefix>] [--views front,right,back,left] [--zoom zmin,zmax] [--step 0.5] [--xray]
 
 Grid: a line every --step studs, a label every 1 stud (X/Y across, Z up). --zoom renders only that height band

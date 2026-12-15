@@ -1,0 +1,11 @@
+{
+  "_comment": "Placed by region only, so no concept sheet is needed. Studs on the CLEANED model, before the rig.json shift.",
+  "smooth_passes": 2,
+  "parts": [
+    {"name": "BotBackpackCrate", "region": {"y": [0.24, 9], "z": [2.4, 3.6]}, "display": [120, 75, 45]},
+    {"name": "BotHead", "region": {"z": [3.9, 9]}, "display": [230, 200, 160]},
+    {"name": "BotHands", "region": {"ax": [1.2, 9], "z": [0, 2.08]}, "display": [230, 200, 160]},
+    {"name": "BotBoots", "region": {"z": [-1, 0.4]}, "display": [70, 50, 40]},
+    {"name": "BotBody", "display": [60, 110, 180]}
+  ]
+}

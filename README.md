@@ -10,13 +10,14 @@ result goes into Roblox Studio.
 
 | Skill | What it makes |
 |---|---|
-| [`roblox-hunyuan-character`](skills/roblox-hunyuan-character/SKILL.md) | A concept sheet becomes an R15-rigged Roblox character split into skinned MeshParts (cloth, mantle, hood, chains, boots, crate, hands, glow…). Each part is under 20k triangles, and every part shares one skeleton and one origin. The animation clips are re-baked on the new rig. Output: one FBX, ready for Studio. |
+| [`roblox-hunyuan-character`](skills/roblox-hunyuan-character/SKILL.md) | A concept sheet becomes an R15-rigged Roblox character split into skinned MeshParts (cloth, mantle, hood, chains, boots, crate, hands, glow…). Each part is under 20k triangles, and every part shares one skeleton and one origin. Output: one FBX, ready for Studio. |
 
 ## Contents
 
 - [Pipeline at a glance](#pipeline-at-a-glance)
 - [What you need](#what-you-need)
 - [Install](#install)
+- [Try it without Colab](#try-it-without-colab)
 - [Quick start](#quick-start)
 - [How it works](#how-it-works)
 - [The steps in detail](#the-steps-in-detail)
@@ -30,7 +31,7 @@ result goes into Roblox Studio.
 
 - **Shape and paint:** Hunyuan3D-2 and Hunyuan3D-Paint run on a Colab GPU, through an optional MCP bridge or manually run notebook cells.
 - **Model and rig:** Headless Blender scripts clean and inspect the mesh, project part labels, fit and audit the R15 skeleton, skin the parts, and export one FBX.
-- **Animation and import:** Re-bake the clips on the fitted rig, then import into Roblox Studio. Open Cloud upload is optional.
+- **Import:** Bring the FBX into Roblox Studio and check your animations on the new rig. Open Cloud upload is optional.
 
 ## What you need
 
@@ -47,6 +48,16 @@ result goes into Roblox Studio.
 3. **Agent Skills clients (optional):** Add the complete `skills/roblox-hunyuan-character/` directory via your client's skill-installation method. Keep the scripts, references, and assets with `SKILL.md`.
 
 For automated Colab runs, configure [colab-mcp](https://github.com/googlecolab/colab-mcp) using your client's MCP settings. If your client has no MCP support, run the Colab cells manually and give the agent the exported mesh files. Roblox Studio MCP is optional too; you can import the FBX directly.
+
+## Try it without Colab
+
+The [sample bot](examples/sample-bot/README.md) runs every local step in Blender, with no GPU or Roblox account:
+
+```
+blender -b --factory-startup --python examples/sample-bot/run_sample.py
+```
+
+It should end with `[sample] PASSED` and leave a rigged `sample_bot.fbx` in `examples/sample-bot/out/`.
 
 ## Quick start
 
@@ -69,7 +80,7 @@ For automated Colab runs, configure [colab-mcp](https://github.com/googlecolab/c
 concept sheet --> Hunyuan3D-2 shape (Colab GPU) --> raw mesh
                                                        |
 Blender (headless): cleanup -> render check -> measure grid -> parts -> topology
-                    -> skeleton fit + AUDIT -> skin -> re-bake clips
+                    -> skeleton fit + AUDIT -> skin
                     -> textures (Hunyuan3D-Paint on Colab) -> parts FBX --> Open Cloud --> Roblox Studio
 ```
 
@@ -100,25 +111,18 @@ The steps cover the full path from concept sheet to Studio.
 
 7. **Clean topology** (`clean_topology.py`): planar or QuadriFlow quads, one part at a time.
 
-8. **Skeleton fit and audit.** Set every R15 joint from the measurements. Audit front and side: is each bone inside the limb, and how far off centre? Then look at the X-ray fit renders. **This step is never skipped.** See [`fit-audit-skin.md`](skills/roblox-hunyuan-character/references/fit-audit-skin.md).
+8. **Skeleton fit and audit** (`fit_and_skin.py`). The script builds the R15 skeleton from a joint table you correct from the measurements. It compares each bone with the middle of its limb and draws X-ray fit renders. **This step is never skipped**, and the script won't skin while an unexplained bone is off centre. See [`fit-audit-skin.md`](skills/roblox-hunyuan-character/references/fit-audit-skin.md).
 
    ![Skeleton fit, side](docs/img/collector/05_skeleton_fit_side.png)
 
-9. **Skin:**
-   - bone heat
-   - hands own only the hand
-   - rigid props
-   - smooth weights
-   - at most 4 influences per vertex
-   - normalize
-   - no vertex left unweighted
-10. **Re-bake the animation clips** on the new rig, then look at stills from the extreme frames.
+9. **Skin** (`fit_and_skin.py`): bone heat, rigid props, an optional guard that keeps skirts off the arms, smoothing, at most 4 influences per vertex, and no vertex left unweighted.
+10. **Check your animations** on the new rig, especially the extreme poses. The Collector's own clips, for example:
 
     ![Claim clip on the new rig](docs/img/collector/08_claim_clip.png)
 
 11. **Textures:** paint the cleaned mesh with Hunyuan3D-Paint on Colab (`colab_hunyuan_paint.py`), then copy the part labels onto the painted copy. Without a GPU, the material-keyword names alone still give each part a look.
 12. **Export** (`export_parts_fbx.py`): one FBX, one skinned mesh per part, one skeleton, same origin, 1 unit = 1 stud. It fails if a part is over 20k triangles or has unweighted vertices.
-13. **Upload** with Open Cloud, then wire the asset into your game.
+13. **Upload** (optional, `upload_model.py`) with your own Open Cloud key and user or group ID.
 14. **Roblox Studio:** import and colour the parts. Optional: studs with `roblox_studs.luau`.
 
 ## Rules for a clean model
@@ -134,13 +138,13 @@ The steps cover the full path from concept sheet to Studio.
 
 ## Worked example: THE COLLECTOR
 
-An entity from the Roblox horror co-op game *CURSED DESCENT*. All files are in [`examples/the-collector`](examples/the-collector):
+An entity from the Roblox horror co-op game *CURSED DESCENT*. It is included **for reference only**: its scripts need files from the game that aren't in this repo. The files are in [`examples/the-collector`](examples/the-collector/README.md):
 
 - the concept sheet
 - `parts.json`, including the traced chain routes
 - the 9-part skinned FBX
-- the re-baked clips
-- the character's skin, clip and upload scripts
+- the baked clips
+- the character's original skin and clip scripts
 
 ### Before and after
 
@@ -188,8 +192,8 @@ Known-good numbers:
 
 ## License
 
-- **Toolkit code and docs: [MIT](LICENSE).** This covers the scripts, including those in `examples/the-collector/tools/`, and the written documentation. You can use, change and share them, commercially too, as long as you keep the copyright and license notice.
-- **The Collector and *CURSED DESCENT*: not included in the MIT license.** The images in `docs/img/` and the files directly inside `examples/the-collector/` (concept sheet, model, animation clips and `parts.json`) are © 2026 jigballeta, all rights reserved. They are here for reference only; please don't reuse them in your own projects.
+- **Toolkit code and docs: [MIT](LICENSE).** This covers the scripts, including those in `examples/the-collector/tools/`, the written documentation and everything in `examples/sample-bot/`. You can use, change and share them, commercially too, as long as you keep the copyright and license notice.
+- **The Collector and *CURSED DESCENT*: not included in the MIT license.** The images in `docs/img/` and the Collector's concept sheet, model, animation clips and `parts.json` in `examples/the-collector/` are © 2026 jigballeta, all rights reserved. They are here for reference only; please don't reuse them in your own projects.
 - **Third-party files:** these keep their own licenses, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - **Hunyuan3D-2:** not bundled here. Tencent's own license applies when you run it.
 

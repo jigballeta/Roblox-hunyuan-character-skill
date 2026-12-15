@@ -1,6 +1,6 @@
 """Step 12 - export the skinned character as ONE FBX with one MeshPart per part, all sharing the rig and origin.
 
-  D:\\Blender\\blender.exe -b --factory-startup --python export_parts_fbx.py -- --rig <skinned.blend>
+  blender -b --factory-startup --python export_parts_fbx.py -- --rig <skinned.blend>
       --parts <parts.blend> --out <model.fbx> [--offset 0,0.4,0] [--save-blend <out.blend>] [--max-tris 20000]
 
 * --rig: the skinned R15 file (armature + one skinned mesh), from the skin step.

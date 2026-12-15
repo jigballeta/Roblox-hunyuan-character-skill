@@ -1,7 +1,7 @@
 """Step 4 - check the cleaned model against the concept sheet: clay renders from front, back, right, left, 3/4,
 plus head and feet close-ups.
 
-  D:\\Blender\\blender.exe -b --factory-startup --python render_check.py -- --in <model.blend|.glb> --out <dir>
+  blender -b --factory-startup --python render_check.py -- --in <model.blend|.glb> --out <dir>
       [--name <prefix>] [--object <mesh name>] [--keep-materials]
 
 Writes <out>/<prefix>_{front,back,right,left,threequarter,head,feet}.png. Compare each with the same view on

@@ -1,6 +1,6 @@
 """Step 6 - split the model into parts by projecting the concept sheet onto it.
 
-  D:\\Blender\\blender.exe -b --factory-startup --python project_parts.py -- --in <clean.blend|.glb>
+  blender -b --factory-startup --python project_parts.py -- --in <clean.blend|.glb>
       --spec <parts.json> --out-blend <parts.blend> [--preview <dir>] [--object <mesh name>]
       [--labels-from <parts.blend>]   # copy part labels by nearest face (e.g. onto the Colab-painted mesh)
 
@@ -13,12 +13,11 @@ How it works:
   closer to it than to every `base_colors` entry. Colours are only trusted inside a rule's region, so lighting
   on the sheet cannot paint false patches elsewhere. Region-only rules place small parts by exact position.
 * A majority filter over neighbouring faces removes speckles.
-* Every part becomes a material slot named after the part. Name parts for what the game keys on
-  (CURSED DESCENT's AssetLoader.applyEntityMaterials: "crimson" -> Neon, "void", "chain"/"boot"/"rim" ->
-  CorrodedMetal, "crate" -> WoodPlanks, "skin" -> Concrete, anything else -> Fabric).
+* Every part becomes a material slot named after the part. Name parts after what they are made of
+  ("RustedChains", "CratePlanks"), so materials are easy to assign in Studio or from a script.
 
-Spec (JSON):
-  {"reference": "assets/reference/sheet.webp",
+Spec (JSON). "reference" is relative to the spec file. Leave it and "views" out if no part uses "color":
+  {"reference": "sheet.webp",
    "views": {"front": {"crop": [x0, y0, x1, y1]}, "back": {...}, "right": {...}, "left": {...}},  # px, top-left
    "base_colors": [[45, 43, 47]],
    "smooth_passes": 2,
@@ -48,7 +47,6 @@ import rbx_common as rc  # noqa: E402
 a = rc.args()
 spec_path = os.path.abspath(a["spec"])
 spec = json.load(open(spec_path, encoding="utf-8"))
-root = os.getcwd()
 meshes = rc.load(a["in"], a.get("object"))
 if len(meshes) > 1:
     bpy.ops.object.select_all(action="DESELECT")
@@ -76,8 +74,9 @@ def in_region(p, region):
 
 
 def load_views():
-    path = spec["reference"]
-    path = path if os.path.isabs(path) else os.path.join(root, path)
+    if not any("color" in p for p in parts):
+        return {}  # every part is placed by position: no sheet needed
+    path = os.path.join(os.path.dirname(spec_path), spec["reference"])  # relative to the spec; absolute works too
     img = bpy.data.images.load(path)
     w, h = img.size
     px = np.array(img.pixels[:], dtype=np.float32).reshape(h, w, img.channels)[::-1, :, :3] * 255.0  # top row first
@@ -174,8 +173,9 @@ def classify(views):
     labels, used = [], {}
     face_raised = raised_per_face() if any("raised" in q for q in parts) else None
     for fi, (p, n) in enumerate(zip(centres, normals)):
-        c, vname = sample(views, p, n, lo, hi)
-        used[vname] = used.get(vname, 0) + 1
+        if views:
+            c, vname = sample(views, p, n, lo, hi)
+            used[vname] = used.get(vname, 0) + 1
         pick = len(parts) - 1
         for i, part in enumerate(parts):
             if not in_region(p, part.get("region")):

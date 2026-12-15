@@ -1,7 +1,7 @@
 """Fits the R15 Collector skeleton to the cleaned Hunyuan mesh (tools/collector_hunyuan_cleanup.py), audits the
 fit, skins and exports.
 
-  D:\\Blender\\blender.exe -b --factory-startup --python tools/collector_hunyuan_skin.py [-- --painted <painted.glb>]
+  blender -b --factory-startup --python tools/collector_hunyuan_skin.py [-- --painted <painted.glb>]
 
 Fit: joint HEIGHTS stay the rig's (the baked Enter / Exit / Claim clips and their foot-plant maths use the leg
 lengths); joint X / Y move onto the mesh's measured centre lines (slice centroids, 2026-12-10):

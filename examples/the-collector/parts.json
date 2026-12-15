@@ -1,6 +1,6 @@
 {
-  "_comment": "THE COLLECTOR part split for .agents/skills/roblox-hunyuan-character/scripts/project_parts.py. Regions are studs in the CLEANED model (assets/blender/collector_hunyuan_clean.blend: front -Y, floor z=0, 10.2 tall; the skin step later shifts it +0.4 Y). Names carry the AssetLoader.applyEntityMaterials keywords (crimson / chain / boot / crate / skin; the rest are Fabric).",
-  "reference": "assets/reference/collector_concept_sheet.webp",
+  "_comment": "THE COLLECTOR part split for skills/roblox-hunyuan-character/scripts/project_parts.py. Regions are studs in the CLEANED model (front -Y, floor z=0, 10.2 tall; the skin step later shifts it +0.4 Y).",
+  "reference": "collector_concept_sheet.webp",
   "views": {
     "front": {"crop": [30, 575, 300, 925]},
     "right": {"crop": [540, 575, 790, 925]},

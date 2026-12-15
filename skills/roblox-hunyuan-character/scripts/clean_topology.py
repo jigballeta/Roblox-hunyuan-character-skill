@@ -1,6 +1,6 @@
 """Step 7 - per-part topology pass on the project_parts output, before skinning.
 
-  D:\\Blender\\blender.exe -b --factory-startup --python clean_topology.py -- --in <parts.blend>
+  blender -b --factory-startup --python clean_topology.py -- --in <parts.blend>
       --out-blend <parts_topo.blend> [--mode planar|quad] [--parts NameA,NameB] [--budget NameA=3000,...]
       [--angle 5]
 

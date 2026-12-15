@@ -1,6 +1,6 @@
 """Step 3 - raw Hunyuan mesh -> clean, Roblox-scaled single mesh.
 
-  D:\\Blender\\blender.exe -b --factory-startup --python blender_cleanup.py -- --in <raw.glb> --name <Name>
+  blender -b --factory-startup --python blender_cleanup.py -- --in <raw.glb> --name <Name>
       --height <studs> [--tris 18000] [--flip] [--weld 0.002] --out-blend <clean.blend> [--out-glb <clean.glb>]
 
 * joins everything into one object in its own COL_<Name> collection, applies transforms

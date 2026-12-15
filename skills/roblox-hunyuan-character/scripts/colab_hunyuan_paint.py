@@ -2,7 +2,7 @@
 
 Paint the mesh that came out of blender_cleanup (exported as .glb), not the raw Hunyuan mesh: the cleaned one is
 already scaled, centred and decimated, so the painted copy lines up face-for-face with the part split and the
-rig (project_parts --labels-from / collector_hunyuan_skin --painted pick it up from there).
+rig (project_parts --labels-from / fit_and_skin --in pick it up from there).
 
     !python colab_hunyuan_paint.py --mesh character_clean.glb --image sheet.webp --crop 30,575,300,925 \
         --out character_painted.glb
