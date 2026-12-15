@@ -5,13 +5,12 @@ Hunyuan3D-2 runs on a **Google Colab GPU**. The AI agent runs the rest of the pi
 measuring, the part split, the skeleton fit and audit, skinning, animation clips, textures and the FBX export. The
 result goes into Roblox Studio.
 
-![THE COLLECTOR: concept sheet with character views and part callouts](examples/the-collector/collector_concept_sheet.webp)
+![The Collector with a glowing red hood and metal chains in the Cursed Descent showcase](docs/img/collector/09_ironbound_showcase.jpg)
+<sub>The Collector in the Cursed Descent showcase.</sub>
 
 | Skill | What it makes |
 |---|---|
 | [`roblox-hunyuan-character`](skills/roblox-hunyuan-character/SKILL.md) | A concept sheet becomes an R15-rigged Roblox character split into skinned MeshParts (cloth, mantle, hood, chains, boots, crate, hands, glow…). Each part is under 20k triangles, and every part shares one skeleton and one origin. The animation clips are re-baked on the new rig. Output: one FBX, ready for Studio. |
-
-![Worked example: THE COLLECTOR split into parts](docs/img/collector/06_parts_front.png)
 
 ## Contents
 
@@ -142,9 +141,13 @@ An entity from the Roblox horror co-op game *CURSED DESCENT*. All files are in [
 - the re-baked clips
 - the character's skin, clip and upload scripts
 
-| Raw Hunyuan shape | Zoomed measure grid | Parts |
-|---|---|---|
-| ![](docs/img/collector/01_raw_hunyuan.png) | ![](docs/img/collector/04_measure_zoom.png) | ![](docs/img/collector/06_parts_front.png) |
+### Before and after
+
+| Before: early part-color pass | After: Ironbound showcase |
+|---|---|
+| ![Before: the early Collector mesh with rough colored sections](docs/img/collector/06_parts_front.png) | ![After: the Collector with finished armor, chains and a glowing red hood](docs/img/collector/09_ironbound_showcase.jpg) |
+
+[Concept sheet](examples/the-collector/collector_concept_sheet.webp) · [Raw Hunyuan mesh](docs/img/collector/01_raw_hunyuan.png) · [Measurement grid](docs/img/collector/04_measure_zoom.png)
 
 Known-good numbers:
 
