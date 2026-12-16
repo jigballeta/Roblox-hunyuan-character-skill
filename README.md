@@ -5,8 +5,8 @@ Hunyuan3D-2 runs on a **Google Colab GPU**. The AI agent runs the rest of the pi
 measuring, the part split, the skeleton fit and audit, skinning, animation clips, textures and the FBX export. The
 result goes into Roblox Studio.
 
-![The Collector with a glowing red hood and metal chains in the Cursed Descent showcase](docs/img/collector/09_ironbound_showcase.jpg)
-<sub>The Collector in the Cursed Descent showcase.</sub>
+![The Collector with a glowing red hood and metal chains](docs/img/collector/09_ironbound_showcase.jpg)
+<sub>The Collector, the pipeline's worked example.</sub>
 
 | Skill | What it makes |
 |---|---|
@@ -138,7 +138,7 @@ The steps cover the full path from concept sheet to Studio.
 
 ## Worked example: THE COLLECTOR
 
-An entity from the Roblox horror co-op game *CURSED DESCENT*. It is included **for reference only**: its scripts need files from the game that aren't in this repo. The files are in [`examples/the-collector`](examples/the-collector/README.md):
+An entity from a horror game. It is included **for reference only**: its scripts need files from the game that aren't in this repo. The files are in [`examples/the-collector`](examples/the-collector/README.md):
 
 - the concept sheet
 - `parts.json`, including the traced chain routes
@@ -193,7 +193,7 @@ Known-good numbers:
 ## License
 
 - **Toolkit code and docs: [MIT](LICENSE).** This covers the scripts, including those in `examples/the-collector/tools/`, the written documentation and everything in `examples/sample-bot/`. You can use, change and share them, commercially too, as long as you keep the copyright and license notice.
-- **The Collector and *CURSED DESCENT*: not included in the MIT license.** The images in `docs/img/` and the Collector's concept sheet, model, animation clips and `parts.json` in `examples/the-collector/` are © 2026 jigballeta, all rights reserved. They are here for reference only; please don't reuse them in your own projects.
+- **The Collector: not included in the MIT license.** The images in `docs/img/` and the Collector's concept sheet, model, animation clips and `parts.json` in `examples/the-collector/` are © 2026 jigballeta, all rights reserved. They are here for reference only; please don't reuse them in your own projects.
 - **Third-party files:** these keep their own licenses, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - **Hunyuan3D-2:** not bundled here. Tencent's own license applies when you run it.
 
